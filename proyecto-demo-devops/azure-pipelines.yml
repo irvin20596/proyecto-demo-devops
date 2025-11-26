@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'
+  displayName: "Usar Python 3"
+
+- script: |
+    python3 app.py
+  displayName: "Ejecutar programa"
+
+- script: |
+    chmod +x script.sh
+    ./script.sh
+  displayName: "Ejecutar script en Linux"
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '.'
+    ArtifactName: 'resultado'
+  displayName: "Publicar artefactos"
